@@ -2,7 +2,7 @@
 
 **QUIRE-R1 Core** is a modular 32-bit virtual co-processor prototype designed for high-precision scientific computing without catastrophic cancellation, featuring a bijectively reversible clock (`REV_STEP`).
 
-> Design assisted by Google Antigravity on behalf of **#halifaabdourahmane93**.
+> Design assisted by Google Antigravity on behalf of **#Cannis-Majoris**.
 
 ---
 
@@ -223,7 +223,7 @@ core.register_extension(0x03, lambda a, b, q: posit_add(a, b))
 - **Android (Termux)**:
   ```bash
   pkg install python git
-  git clone https://github.com/halifaabdourahmane93-wq/quire-r1-core.git
+  git clone https://github.com/Cannis-Majoris/quire-r1-core.git
   cd quire-r1-core && ./install.sh
   quire-r1 benchmark
   ```

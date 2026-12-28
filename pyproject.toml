@@ -9,7 +9,7 @@ description = "QUIRE-R1 Core: Posit(32,2), 512-bit Exact Quire, and Reversible C
 readme = "README.md"
 requires-python = ">=3.8"
 authors = [
-    { name = "#halifaabdourahmane93" }
+    { name = "#Cannis-Majoris" }
 ]
 dependencies = []
 

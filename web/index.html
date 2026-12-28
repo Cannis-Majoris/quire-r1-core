@@ -6,34 +6,35 @@
 <title>QUIRE-R1 Core — Posit(32,2) / 512-bit Quire / Reversible Emulator</title>
 <style>
   :root {
-    --bg: #080c14;
-    --bg-panel: #0f1623;
-    --bg-card: #141d2e;
-    --bg-input: #0a0f18;
-    --border: #1e2c42;
-    --border-bright: #2e4466;
-    --text: #e2e8f0;
-    --text-dim: #8aa0bd;
-    --text-muted: #586d8a;
-    --cyan: #38bdf8;
-    --cyan-dim: rgba(56, 189, 248, 0.16);
-    --amber: #f59e0b;
-    --amber-dim: rgba(245, 158, 11, 0.18);
-    --emerald: #34d399;
-    --emerald-dim: rgba(52, 211, 153, 0.16);
-    --rose: #fb7185;
-    --rose-dim: rgba(251, 113, 133, 0.18);
-    --violet: #a78bfa;
-    --violet-dim: rgba(167, 139, 250, 0.18);
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
+    --bg: #0B0B0B;
+    --bg-panel: #121212;
+    --bg-card: #121212;
+    --bg-input: #1A1A1A;
+    --border: #262626;
+    --border-bright: #525252;
+    --text: #EAEAEA;
+    --text-dim: #8A8A8A;
+    --text-muted: #595959;
+    --cyan: #EAEAEA;
+    --cyan-dim: #222222;
+    --amber: #D99B26;
+    --amber-dim: rgba(217, 155, 38, 0.14);
+    --emerald: #26A69A;
+    --emerald-dim: rgba(38, 166, 154, 0.14);
+    --rose: #EF5350;
+    --rose-dim: rgba(239, 83, 80, 0.14);
+    --violet: #C4C4C4;
+    --violet-dim: #222222;
+    --mono: "JetBrains Mono", "SF Mono", Consolas, ui-monospace, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
   }
 
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
-    background: radial-gradient(circle at top right, #111b2e 0%, var(--bg) 52%);
+    background: var(--bg);
     color: var(--text);
     font-family: var(--sans);
     font-size: 13px;
@@ -48,12 +49,11 @@
     justify-content: space-between;
     gap: 12px;
     padding: 12px 18px;
-    background: rgba(11, 16, 26, 0.92);
+    background: #121212;
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 20;
-    backdrop-filter: blur(8px);
   }
 
   .brand {
@@ -63,15 +63,14 @@
   }
 
   .logo-badge {
-    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    background: var(--bg-card);
     color: #fff;
     font-family: var(--mono);
     font-weight: 800;
     font-size: 14px;
     letter-spacing: 0.08em;
     padding: 6px 10px;
-    border-radius: 6px;
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    border-radius: 2px;
   }
 
   .brand-title h1 {
@@ -110,7 +109,7 @@
     color: var(--text);
     background: var(--bg-card);
     border: 1px solid var(--border-bright);
-    border-radius: 6px;
+    border-radius: 2px;
     padding: 6px 11px;
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s, transform 0.08s;
@@ -122,8 +121,7 @@
   }
 
   button:active:not(:disabled) {
-    transform: translateY(1px);
-  }
+    }
 
   button:disabled {
     opacity: 0.4;
@@ -142,11 +140,11 @@
     color: #fff;
   }
 
-  .btn-fwd { border-color: #0284c7; background: rgba(14, 165, 233, 0.15); color: #7dd3fc; }
-  .btn-fwd:hover:not(:disabled) { background: rgba(14, 165, 233, 0.28); border-color: var(--cyan); color: #fff; }
+  .btn-fwd { border-color: #0284c7; background: #222222; color: #7dd3fc; }
+  .btn-fwd:hover:not(:disabled) { background: #222222; border-color: var(--cyan); color: #fff; }
 
-  .btn-rev { border-color: #b45309; background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
-  .btn-rev:hover:not(:disabled) { background: rgba(245, 158, 11, 0.28); border-color: var(--amber); color: #fff; }
+  .btn-rev { border-color: #b45309; background: rgba(217, 155, 38, 0.16); color: #fcd34d; }
+  .btn-rev:hover:not(:disabled) { background: rgba(217, 155, 38, 0.16); border-color: var(--amber); color: #fff; }
 
   .btn-ok { border-color: #059669; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
   .btn-ok:hover:not(:disabled) { background: rgba(16, 185, 129, 0.28); border-color: var(--emerald); color: #fff; }
@@ -178,7 +176,7 @@
     gap: 6px;
     padding: 3px 9px;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 2px;
     background: var(--bg-input);
     font-family: var(--mono);
     font-size: 11px;
@@ -204,7 +202,7 @@
     align-items: center;
     gap: 5px;
     padding: 4px 9px;
-    border-radius: 5px;
+    border-radius: 2px;
     background: var(--bg-card);
     border: 1px solid var(--border);
   }
@@ -250,7 +248,7 @@
   .panel {
     background: var(--bg-panel);
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 2px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -301,7 +299,7 @@
     background: var(--bg-input);
     color: #dbeafe;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 2px;
     padding: 9px 10px;
     font-family: var(--mono);
     font-size: 12px;
@@ -315,7 +313,7 @@
   .asm-error {
     display: none;
     padding: 7px 10px;
-    border-radius: 5px;
+    border-radius: 2px;
     background: var(--rose-dim);
     border: 1px solid var(--rose);
     color: #fecdd3;
@@ -327,7 +325,7 @@
     max-height: 280px;
     overflow-y: auto;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 2px;
     background: var(--bg-input);
     font-family: var(--mono);
     font-size: 11.5px;
@@ -354,7 +352,7 @@
   .isa-cheat {
     background: var(--bg-input);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 2px;
     padding: 8px 10px;
     font-family: var(--mono);
     font-size: 10.5px;
@@ -386,8 +384,8 @@
     vertical-align: middle;
   }
 
-  .reg-row.chg-fwd { background: rgba(56, 189, 248, 0.14); }
-  .reg-row.chg-rev { background: rgba(245, 158, 11, 0.16); }
+  .reg-row.chg-fwd { background: #222222; }
+  .reg-row.chg-rev { background: rgba(217, 155, 38, 0.16); }
 
   .reg-name { font-weight: 700; color: var(--cyan); width: 36px; }
   .reg-hex { color: #f8fafc; width: 92px; }
@@ -408,7 +406,7 @@
   .compare-box {
     background: var(--bg-card);
     border: 1px solid var(--border-bright);
-    border-radius: 7px;
+    border-radius: 2px;
     padding: 10px 12px;
     display: flex;
     flex-direction: column;
@@ -434,12 +432,12 @@
   .cmp-card {
     background: var(--bg-input);
     border: 1px solid var(--border);
-    border-radius: 5px;
+    border-radius: 2px;
     padding: 7px 9px;
   }
 
-  .cmp-card.bad { border-color: rgba(251, 113, 133, 0.45); }
-  .cmp-card.good { border-color: rgba(52, 211, 153, 0.5); }
+  .cmp-card.bad { border-color: rgba(239, 83, 80, 0.16); }
+  .cmp-card.good { border-color: rgba(38, 166, 154, 0.16); }
   .cmp-lbl { font-size: 10px; color: var(--text-dim); margin-bottom: 3px; }
   .cmp-val { font-size: 12.5px; font-weight: 700; }
 
@@ -452,7 +450,7 @@
     gap: 8px;
     background: var(--bg-input);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 2px;
     padding: 8px 10px;
     font-family: var(--mono);
     font-size: 11.5px;
@@ -492,7 +490,7 @@
     gap: 3px;
     background: var(--bg-input);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 2px;
     padding: 8px;
     overflow-x: auto;
   }
@@ -525,15 +523,15 @@
     transition: background 0.1s;
   }
 
-  .q-bit.zone-sign { border: 1px solid rgba(251, 113, 133, 0.55); }
-  .q-bit.zone-carry { border: 1px solid rgba(245, 158, 11, 0.35); }
-  .q-bit.zone-int { border: 1px solid rgba(56, 189, 248, 0.3); }
-  .q-bit.zone-frac { border: 1px solid rgba(52, 211, 153, 0.3); }
+  .q-bit.zone-sign { border: 1px solid rgba(239, 83, 80, 0.16); }
+  .q-bit.zone-carry { border: 1px solid rgba(217, 155, 38, 0.16); }
+  .q-bit.zone-int { border: 1px solid #222222; }
+  .q-bit.zone-frac { border: 1px solid rgba(38, 166, 154, 0.16); }
 
-  .q-bit.on.zone-sign { background: var(--rose); box-shadow: 0 0 6px var(--rose); }
-  .q-bit.on.zone-carry { background: var(--amber); box-shadow: 0 0 4px rgba(245, 158, 11, 0.7); }
-  .q-bit.on.zone-int { background: var(--cyan); box-shadow: 0 0 4px rgba(56, 189, 248, 0.7); }
-  .q-bit.on.zone-frac { background: var(--emerald); box-shadow: 0 0 4px rgba(52, 211, 153, 0.7); }
+  .q-bit.on.zone-sign { background: var(--rose); }
+  .q-bit.on.zone-carry { background: var(--amber); }
+  .q-bit.on.zone-int { background: var(--cyan); }
+  .q-bit.on.zone-frac { background: var(--emerald); }
 
   .q-bit.bp-int0 { outline: 1px solid #fff; }
 
@@ -550,11 +548,11 @@
     justify-content: space-between;
     background: var(--bg-input);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: 2px;
     padding: 4px 7px;
   }
 
-  .q-word.nz { border-color: var(--emerald); background: rgba(52, 211, 153, 0.08); }
+  .q-word.nz { border-color: var(--emerald); background: rgba(38, 166, 154, 0.16); }
   .q-word-idx { color: var(--text-muted); font-size: 10px; }
   .q-word-val { color: var(--text); font-weight: 700; }
 
@@ -563,7 +561,7 @@
     max-height: 195px;
     overflow-y: auto;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 2px;
     background: var(--bg-input);
     font-family: var(--mono);
     font-size: 11px;
@@ -599,6 +597,11 @@
     color: var(--text-muted);
     font-family: var(--mono);
   }
+
+  .logo, .badge, .metric-val, .num, .q-bit, pre, code, table, td, th {
+    font-variant-numeric: tabular-nums;
+  }
+  .logo { border: 1px solid var(--border-bright); background: var(--bg-input) !important; color: var(--text) !important; }
 </style>
 </head>
 <body>
@@ -627,7 +630,7 @@
     <button id="btn-rev-step" class="btn-rev" title="Reverse clock by 1 cycle (REV_STEP)">◀ REV_STEP</button>
     <button id="btn-rev-run" class="btn-rev" title="Continuous rewind back to cycle 0">◀◀ REV_RUN</button>
     <button id="btn-reset" class="btn-danger" title="Reset processor state">RESET ↺</button>
-    <button id="btn-assemble" title="Assemble source program">ASSEMBLE ⚙</button>
+    <button id="btn-assemble" title="Assemble source program">ASSEMBLE</button>
     <label class="speed-ctl">
       Speed
       <input id="speed-range" type="range" min="30" max="600" step="10" value="160">
